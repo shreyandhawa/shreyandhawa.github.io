@@ -148,29 +148,35 @@ const media = {
     ),
   },
   trustory: {
-    comparison: img(
-      "trustory/comparison",
+    casePage: img(
+      "trustory/case-page",
       1600,
-      973,
-      "TruStory Statement comparison page with a potential conflict on an attribute: two accounts side by side, witness-b saying the sedan was blue and witness-a saying it was red, each quote linked to its source version and character span.",
+      1590,
+      "TruStory case page for the fictional Cypress Market robbery, with seven numbered labels: the Case, Compare, Timeline, Map and Advanced tabs; a next step asking the officer to answer 6 questions about who or what is mentioned; two witness statements, each done with its key points; a question asking what \"driver\" is in one statement; the case details; a possible link to another case; and a Print report button.",
     ),
-    unresolved: img(
-      "trustory/unresolved",
+    keyPoint: img(
+      "trustory/key-point",
       1600,
-      973,
-      "TruStory Statement comparison page showing an unresolved finding: Another Alex described a blue sedan and Alex described a red sedan are not compared, because the page says to review provisional identity links first; retrieval does not establish alignment.",
+      1100,
+      "TruStory Save as key point form, with eight numbered labels: a witness's statement with the words \"behind the bus stop\" highlighted, those exact words filled in, who or what it is about, the detail and what they say, when it happened, Not sure, Heard from someone else and Denies it checkboxes, a Save key point button, and the three key points already saved.",
     ),
-    graph: img(
-      "trustory/graph",
+    compare: img(
+      "trustory/compare",
       1600,
-      1000,
-      "TruStory evidence graph for a case with two statements: a canvas linking the case, its two witness statements, two quoted clues, unreviewed event and object references, and one potential conflict on event order, with a filter panel listing node types.",
+      733,
+      "TruStory Compare page, with eight numbered labels: a reminder that confirming a result means the comparison is right, not that anyone is telling the truth; filters showing one difference; the result, accounts differ about the delivery van's color; both exact quotes side by side with blue and red marked; a not-equal marker; links to open each statement at that part; Yes, No and Leave open buttons for the officer's decision; and Add a note.",
+    ),
+    map: img(
+      "trustory/map",
+      1550,
+      930,
+      "TruStory map of the fictional Cypress Market robbery, with seven numbered labels: a search box, Show filters counting statements, key points, people and things, and differences, an Only from statement picker, Fit to screen, Select, Focus and Reset tools, zoom buttons, Pause movement, and lists, around a network linking the case, its two statements, their key points and the difference between them.",
     ),
     card: clip(
       "trustory",
       1280,
       720,
-      "Preview of TruStory: two statements from different sources, I left the house at nine and It was closer to ten, set side by side to compare.",
+      "Preview of TruStory's Compare page for the fictional Cypress Market robbery: Lena Ward saw a blue delivery van and Omar Reed a red one, the two quotes side by side with the differing words marked, flagged as accounts that differ about the van's color, with Yes, No and Leave open for the officer to decide.",
     ),
     concept: img(
       "trustory/concept",
@@ -269,9 +275,9 @@ export const projects: Project[] = [
         paragraphs: [
           "The system takes statements from text, PDFs, transcripts and other documents, stores versioned evidence, and flags claims that conflict, each flag carrying the exact source text it came from.",
           "I'm one of six on the Himal-Tech team building it for the Mississippi AI Innovation Hub. I took part in planning the backend with the team and was assigned the frontend. My merged work so far is the shared stylesheet that brings every server-rendered page in line with the graph workspace, meets WCAG AA contrast and keeps wide tables readable on phones. By design, an uncertain match stays visibly unresolved rather than being quietly guessed.",
-          "The screens below come from the app's fictional demo cases, not real evidence.",
+          "The screens below come from the app's fictional demo case, the Cypress Market robbery, not real evidence.",
         ],
-        figures: [media.trustory.concept, media.trustory.comparison, media.trustory.unresolved, media.trustory.graph],
+        figures: [media.trustory.concept, media.trustory.casePage, media.trustory.keyPoint, media.trustory.compare, media.trustory.map],
       },
     ],
   },
