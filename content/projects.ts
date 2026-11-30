@@ -229,7 +229,7 @@ export const projects: Project[] = [
         id: "overview",
         title: "Overview",
         paragraphs: [
-          "Cells don't come with timestamps, so their order has to be inferred. Across the three published methods it runs, cell order tracked known stages with Spearman 0.67–0.95. My first attempt scored about −0.2 against known ground truth, close to reversed, so I rebuilt the engine to run inference in PCA and diffusion space instead of on the 2-D picture. The pass/fail thresholds in `benchmarks/thresholds.toml` were set in advance, and the analysis plan was committed publicly before any real data was scored. Methods that miss a gate are marked experimental in the app, and some of mine are.",
+          "Cells don't come with timestamps, so their order has to be inferred. You choose where the trajectory starts, then play pseudotime through the lineages in 2-D, or in 3-D on diffusion components, with both views side by side and a lasso to select cells. Across the three published methods it runs, cell order tracked known stages with Spearman 0.67–0.95. My first attempt scored about −0.2 against known ground truth, close to reversed, so I rebuilt the engine to run inference in PCA and diffusion space instead of on the 2-D picture. The pass/fail thresholds (`benchmarks/thresholds.toml` in the results repo) were set in advance, and the analysis plan was committed publicly before any real data was scored. Methods that miss a gate are marked experimental in the app, and right now all three are.",
         ],
         figures: [media.lumencell.playback, media.lumencell.pickRoot],
       },
@@ -237,7 +237,7 @@ export const projects: Project[] = [
         id: "validation",
         title: "Validation",
         paragraphs: [
-          "T cells that share a receptor sequence descend from a common ancestor, so a correct trajectory should keep each clone together. That checks the answer with evidence the method never saw. I score the agreement against three null models, and exclude receptor genes from feature selection so the model can't recognise clones from expression. Case study: published CD19 CAR-T data (Sheih et al. 2020), where none of 12 per-patient runs was supported as a branching tree, reported as a negative result. T-cell exhaustion data (Daniel et al. 2022) is in the benchmark, but its clone check was not assessable.",
+          "T cells that share a receptor sequence descend from a common ancestor, so a correct trajectory should keep each clone together. That checks the answer with evidence the method never saw. I score the agreement against three null models, and exclude receptor genes from feature selection so the model can't recognise clones from expression. Checking the checks turned up a flaw: the verdict rule rated 27 of 30 negative controls (blobs, loops, sheets, two separate groups) as supported, so the app never shows supported on real data and caps it at \"not shown to be a tree\". Case study: published CD19 CAR-T data (Sheih et al. 2020), where none of 12 per-patient runs was supported as a branching tree, reported as a negative result. There, the point estimate of clone agreement fell below half when clones were shuffled within a time point instead of within a patient, and a k-means clustering with no trajectory came within 0.05 of the clone score in every run. T-cell exhaustion data (Daniel et al. 2022) is in the benchmark, but its clone check was not assessable.",
         ],
         scrub: true,
         figures: [media.lumencell.evidence],
